@@ -5,6 +5,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { chatLink } from "@/lib/chat";
+import { translations } from "@/lib/i18n";
 import {
   COLORS, DEFAULT_ORDER, FRAMES, FRAME_COLORS, PRODUCTS, SHAPES, SIZES,
   examples, hasFrame, ids, matches, quote, rupiah, shapeOf, waLink,
@@ -69,7 +71,11 @@ export default function PesanPage() {
                 Pengerjaan 3–5 hari setelah transfer.
               </p>
               <p className="mt-3 rounded-xl bg-pine/10 px-4 py-3 text-sm text-bark">
-                Pesan banyak, misalnya buat komunitas atau event? Ada harga spesial, tanya aja di chat.
+                Pesan banyak, misalnya buat komunitas atau event? Ada harga spesial,{" "}
+                <a href={chatLink(translations.id.chatPrefill)} target="_blank" rel="noopener noreferrer" className="font-medium text-pine-dark underline underline-offset-4 hover:text-pine">
+                  tanya aja di chat
+                </a>
+                .
               </p>
               <WaButton href={link} className="mt-6 hidden w-full justify-center lg:inline-flex">
                 Pesan via WhatsApp
