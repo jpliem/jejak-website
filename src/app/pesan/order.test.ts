@@ -94,8 +94,9 @@ test("whatsapp link goes to Jejak's number with the order typed out", () => {
   for (const part of ["Plakat", "M (12×12 cm)", "Bulat", "Hitam", "Oranye", "Frame + foto", "Oak", "Rp 275.000"]) {
     assert.ok(text.includes(part), `missing "${part}" in:\n${text}`);
   }
-  assert.doesNotMatch(text, /Judul|Stats/); // left empty: no rows
+  assert.doesNotMatch(text, /Judul|Stats|Logo/); // left empty: no rows
   assert.match(text, /belum termasuk ongkir\)\n.*alamat kirim/); // shipping is quoted per address
   const named = waText({ ...order, title: " Morning Trail ", stats: "162 KM · 3025 M" });
   assert.match(named, /- Warna: base Hitam, rute Oranye\n- Judul: Morning Trail\n- Stats: 162 KM · 3025 M\n/);
+  assert.match(waText({ ...order, logo: true }), /\n- Logo: ya, filenya saya kirim di chat\n/);
 });

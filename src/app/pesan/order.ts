@@ -78,6 +78,7 @@ export type Order = {
   frameColor: FrameColorId;
   title: string; // printed on the piece; empty = none
   stats: string;
+  logo: boolean; // the customer's own logo, file sent in chat
 };
 
 export const DEFAULT_ORDER: Order = {
@@ -90,6 +91,7 @@ export const DEFAULT_ORDER: Order = {
   frameColor: "natural",
   title: "",
   stats: "",
+  logo: false,
 };
 
 // Which picks apply to the chosen product. Leftover picks from another product are kept but ignored.
@@ -189,6 +191,7 @@ export function waLink(o: Order, from?: Photo | null): string {
     `- Warna: base ${COLORS[o.base].name}, rute ${COLORS[o.route].name}`,
     o.title.trim() && `- Judul: ${o.title.trim()}`,
     o.stats.trim() && `- Stats: ${o.stats.trim()}`,
+    o.logo && "- Logo: ya, filenya saya kirim di chat",
     hasFrame(o) && `- Frame: ${FRAMES[o.frame].name}, warna ${FRAME_COLORS[o.frameColor].name}`,
     from && matches(from, o) && `- Seperti contoh: ${from.alt}`,
     `Estimasi: ${rupiah(q.total)} (belum termasuk ongkir)`,
