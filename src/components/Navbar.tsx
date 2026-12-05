@@ -24,14 +24,14 @@ export default function Navbar() {
           : "bg-transparent"
       }`}
     >
-      <div className="mx-auto max-w-6xl flex items-center justify-between px-6 py-4">
+      <div className="mx-auto max-w-6xl flex items-center justify-between px-4 py-4 sm:px-6">
         <a href="#" className="flex shrink-0 items-center">
           <Image
             src="/logo.png"
             alt="Jejak"
             width={120}
             height={120}
-            className="h-12 w-auto sm:h-14"
+            className="h-14 w-auto"
             priority
           />
         </a>

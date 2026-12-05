@@ -71,7 +71,7 @@ export const translations = {
 
     // Footer
     footerTitle: "Siap bikin punya kamu?",
-    footerDesc: "Chat kami di WhatsApp, kirim rute kamu, dan kami mulai buat.",
+    footerDesc: "Rakit pesananmu dan langsung lihat harganya. Pesan banyak atau mau tanya dulu? Chat kami di WhatsApp.",
     footerCta: "Pesan Sekarang",
     footerMade: "Dibuat dengan teliti di Indonesia",
   },
@@ -145,7 +145,7 @@ export const translations = {
 
     // Footer
     footerTitle: "Ready to preserve your trace?",
-    footerDesc: "Message us on WhatsApp with your route and we will get started.",
+    footerDesc: "Build your order and see the price right away. Ordering in bulk or have a question? Message us on WhatsApp.",
     footerCta: "Order Now",
     footerMade: "Made with care in Indonesia",
   },

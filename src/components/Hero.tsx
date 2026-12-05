@@ -25,7 +25,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 sm:pt-0">
       <div
         ref={bgRef}
         className="hero-parallax absolute inset-0 -z-10"
@@ -44,18 +44,18 @@ export default function Hero() {
       </div>
 
       <div ref={textRef} className="relative z-10 text-center px-6 max-w-4xl mx-auto">
-        <p className="text-sm font-medium tracking-[0.2em] uppercase text-terracotta mb-6">
+        <p className="text-sm font-medium tracking-[0.2em] uppercase text-terracotta mb-4 sm:mb-6">
           {t("heroLabel")}
         </p>
-        <h1 className="font-heading text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-bark leading-[0.95] mb-8">
+        <h1 className="font-heading text-[2.75rem] sm:text-6xl md:text-7xl lg:text-8xl text-bark leading-[0.95] mb-6 sm:mb-8">
           {t("heroTitle1")}
           <br />
           <span className="text-terracotta">{t("heroTitle2")}</span>
         </h1>
-        <p className="text-lg sm:text-xl text-bark-light/80 max-w-xl mx-auto mb-10 leading-relaxed">
+        <p className="text-base sm:text-xl text-bark-light/80 max-w-xl mx-auto mb-8 sm:mb-10 leading-relaxed">
           {t("heroDesc")}
         </p>
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
           <a
             href="/pesan"
             className="inline-flex items-center gap-2.5 rounded-full bg-terracotta px-8 py-4 text-base font-medium text-warm-white transition-all hover:bg-terracotta-dark hover:shadow-xl hover:shadow-terracotta/20 active:scale-[0.97]"
@@ -72,7 +72,7 @@ export default function Hero() {
             {t("heroSecondary")}
           </a>
         </div>
-        <p className="mt-6 text-sm text-bark-light/70">
+        <p className="mt-4 sm:mt-6 text-sm text-bark-light/70">
           {t("chatHint")}{" "}
           <a href={chatLink(t("chatPrefill"))} target="_blank" rel="noopener noreferrer" className="font-medium text-terracotta-dark underline-offset-4 hover:underline">
             {t("orderWhatsapp")} via WhatsApp →
