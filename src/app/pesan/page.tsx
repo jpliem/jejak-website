@@ -65,7 +65,7 @@ export default function PesanPage() {
                 </span>
               </div>
               <p className="mt-2 text-xs leading-relaxed text-bark-light/70">
-                Belum termasuk ongkir, kami cek dulu sesuai alamat kamu. Harga akhir tergantung rute, kami konfirmasi dulu sebelum cetak.
+                Belum termasuk ongkir. Harga akhir tergantung rute pengiriman, kami cek dulu sesuai alamat kamu dan konfirmasi sebelum cetak.
                 Pengerjaan 3–5 hari setelah transfer.
               </p>
               <p className="mt-3 rounded-xl bg-pine/10 px-4 py-3 text-sm text-bark">
@@ -147,7 +147,7 @@ export default function PesanPage() {
               </div>
             </Step>
 
-            <Step n={++step} title="Tulisan" hint="Opsional, dicetak di piece-nya. Kosongkan kalau nggak mau ada tulisan.">
+            <Step n={++step} title="Tulisan dan logo" hint="Opsional, dicetak di piece-nya. Kosongkan kalau nggak mau ada tulisan.">
               <div className="grid gap-4 sm:grid-cols-2">
                 {([["title", "Judul", "Morning Trail", 30], ["stats", "Stats", "162 KM · 3025 M", 40]] as const).map(([k, label, example, max]) => (
                   <label key={k} className="block">
@@ -163,6 +163,10 @@ export default function PesanPage() {
                   </label>
                 ))}
               </div>
+              <label className="mt-4 flex cursor-pointer items-center gap-3 text-sm text-bark">
+                <input type="checkbox" checked={order.logo} onChange={(e) => pick("logo")(e.target.checked)} className="h-5 w-5 accent-pine" />
+                Tambah logo kamu, filenya kirim lewat chat
+              </label>
             </Step>
 
             {!isCard && (
@@ -359,12 +363,16 @@ function Examples({ photos, chosen, onPick }: { photos: Photo[]; chosen: Photo |
   );
 }
 
-// The flat border a titled piece gets, as on T07/F23 and the puzzle (P01), in fractions of the piece size:
-// inset scale k, inset shift dy, then [y, room] for the title and stats rows. Flat tops put the title in the top band and stats
-// in the bottom one; a triangle or pentagon has no room at its point, so its inset moves up and both rows go underneath.
-const BORDER: Record<ShapeId, { k: number; dy: number; title: [number, number]; stats: [number, number] }> = {
-  rect: { k: 0.76, dy: 0, title: [-0.44, 0.8], stats: [0.44, 0.8] },
-  rounded: { k: 0.76, dy: 0, title: [-0.44, 0.7], stats: [0.44, 0.7] },
+// Where a titled piece puts its text, in fractions of the piece size: inset scale k (1 = no inset), inset shift dy,
+// [y, room] for the title and stats rows, and optionally the route box [scale, centre y] and font caps [title, stats].
+// Kotak and rounded: no border, the route moves up and both rows sit at the bottom, title large and stats small
+// ("MORNING ROUTE" plakat). Other shapes get a flat border around an inset, as on T07/F23 and the puzzle (P01):
+// flat tops put the title in the top band and stats in the bottom one; a triangle or pentagon has no room at its point,
+// so its inset moves up and both rows go underneath.
+type Border = { k: number; dy: number; title: [number, number]; stats: [number, number]; route?: [number, number]; caps?: [number, number] };
+const BORDER: Record<ShapeId, Border> = {
+  rect: { k: 1, dy: 0, title: [0.32, 0.76], stats: [0.405, 0.6], route: [0.52, -0.08], caps: [0.068, 0.042] },
+  rounded: { k: 1, dy: 0, title: [0.32, 0.7], stats: [0.405, 0.56], route: [0.52, -0.08], caps: [0.068, 0.042] },
   circle: { k: 0.76, dy: 0, title: [-0.44, 0.9], stats: [0.44, 0.9] }, // room along the arc: the text bends with the border
   hexagon: { k: 0.76, dy: 0, title: [-0.381, 0.5], stats: [0.381, 0.5] },
   octagon: { k: 0.76, dy: 0, title: [-0.407, 0.45], stats: [0.407, 0.45] },
@@ -384,15 +392,20 @@ function Piece({ order, base, route, cx, cy, size }: { order: Order; base: strin
   const border = BORDER[shape];
   const icy = hasText ? cy + border.dy * size : cy;
   const is = hasText ? size * border.k : size;
-  const dIn = hasText ? shapePath(shape, cx, icy, is) : d;
+  const inset = hasText && border.k < 1;
+  const dIn = inset ? shapePath(shape, cx, icy, is) : d;
+  const moved = hasText ? border.route : undefined;
   // route box: smaller inside a triangle, and nudged down to its wider half
-  const box = shape === "triangle" && !isCard ? is * 0.42 : isCard ? h * 0.62 : is * 0.6;
+  const box = moved ? size * moved[0] : shape === "triangle" && !isCard ? is * 0.42 : isCard ? h * 0.62 : is * 0.6;
   const rx = isCard ? cx + w * 0.05 - box * 0.7 : cx - box / 2; // card: route nudged right, clear of the hole
-  const ry = icy - box / 2 + (shape === "triangle" && !isCard ? is * 0.12 : 0);
+  const ry = moved ? cy + moved[1] * size - box / 2 : icy - box / 2 + (shape === "triangle" && !isCard ? is * 0.12 : 0);
   const routePts = ROUTE.map(([x, y]) => `${(rx + x * box * (isCard ? 1.3 : 1)).toFixed(1)},${(ry + y * box).toFixed(1)}`).join(" ");
   const [sx, sy] = routePts.split(" ")[0].split(",").map(Number);
   const [fx, fy] = routePts.split(" ").at(-1)!.split(",").map(Number);
   const lineW = Math.max(2.5, size * 0.022);
+  // logo: a placeholder in the route box's empty bottom-right corner, in the route colour (where F06 has the Jejak mark)
+  const lw = box * 0.28, lh = box * 0.16;
+  const lx = rx + box * (isCard ? 1.3 : 1) * 0.88 - lw / 2, ly = ry + box * 0.9 - lh / 2;
   const clip = `pesan-clip-${order.product}`;
   // Text in the route colour. [y, room] per row, room = the width the text may take. The card's title runs along its long edge (F12).
   const [titleRow, statsRow]: [number, number][] = isCard
@@ -414,8 +427,8 @@ function Piece({ order, base, route, cx, cy, size }: { order: Order; base: strin
         <path d={d} transform={`translate(0 ${thick})`} fill={mix(base, "#000000", 0.32)} />
         <path d={d} fill={base} stroke="rgba(0,0,0,0.08)" />
       </g>
-      {hasText && <path d={dIn} transform={`translate(0 ${thick * 0.4})`} fill={mix(base, "#000000", 0.3)} />}
-      {hasText && <path d={dIn} fill={base} stroke={tone(base)} strokeWidth={1.5} />}
+      {inset && <path d={dIn} transform={`translate(0 ${thick * 0.4})`} fill={mix(base, "#000000", 0.3)} />}
+      {inset && <path d={dIn} fill={base} stroke={tone(base)} strokeWidth={1.5} />}
       <g clipPath={`url(#${clip})`}>
         {order.product === "terrain" && <Contours cx={cx} cy={icy} size={is} base={base} />}
         {order.product === "plakat" && <Streets cx={cx} cy={icy} size={is} base={base} />}
@@ -425,11 +438,18 @@ function Piece({ order, base, route, cx, cy, size }: { order: Order; base: strin
         <polyline points={routePts} fill="none" stroke={route} strokeWidth={lineW} strokeLinejoin="round" strokeLinecap="round" />
         <circle cx={sx} cy={sy} r={lineW * 1.4} fill={route} />
         <circle cx={fx} cy={fy} r={lineW * 1.4} fill="none" stroke={route} strokeWidth={lineW * 0.7} />
+        {order.logo && (
+          <g>
+            <rect x={lx} y={ly} width={lw} height={lh} rx={lh * 0.25} fill="none" stroke={route} strokeWidth={Math.max(1, lineW * 0.45)} strokeDasharray={`${lh * 0.18} ${lh * 0.12}`} />
+            <text x={lx + lw / 2} y={ly + lh / 2} textAnchor="middle" dominantBaseline="middle" fill={route} fontWeight={700} fontSize={lh * 0.42} letterSpacing="0.06em">LOGO</text>
+          </g>
+        )}
       </g>
       {([[order.title, titleRow], [order.stats, statsRow]] as const).map(([t, [y, room]], i) => {
         if (!t.trim()) return null;
         const label = t.trim().toUpperCase();
-        const style = { textAnchor: "middle", dominantBaseline: "middle", fill: route, fontWeight: 600, letterSpacing: "0.08em", fontSize: Math.min(size * 0.048, room / (label.length * 0.68)) } as const;
+        const cap = (isCard ? undefined : border.caps?.[i]) ?? 0.048;
+        const style = { textAnchor: "middle", dominantBaseline: "middle", fill: route, fontWeight: 600, letterSpacing: "0.06em", fontSize: Math.min(size * cap, room / (label.length * 0.68)) } as const;
         return curved ? (
           <text key={i} {...style}><textPath href={`#${clip}-t${i}`} startOffset="50%">{label}</textPath></text>
         ) : (
