@@ -34,7 +34,7 @@ export default function Showcase() {
           <div className="grid grid-cols-2 gap-3">
             <div className="col-span-2 relative aspect-[16/10] rounded-2xl overflow-hidden bg-sand border border-sand/60">
               <Image
-                src="/products/plaque.jpeg"
+                src="/pesan/F08_plakat-zaitun-rute-putih.jpg"
                 alt="Jejak 3D-printed route plaque"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"

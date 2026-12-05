@@ -32,7 +32,7 @@ export default function Products() {
       taglineKey: "plaqueTagline" as const,
       descKey: "plaqueDesc" as const,
       details: [t("plaqueDetail1"), t("plaqueDetail2"), t("plaqueDetail3")],
-      image: "/products/plaque.jpeg",
+      image: "/pesan/F07_plakat-merah-rute-hitam.jpg",
       accent: "bg-terracotta",
     },
     {
