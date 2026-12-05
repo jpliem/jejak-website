@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useLang } from "@/lib/LanguageContext";
+import { chatLink } from "@/lib/chat";
 
 export default function Hero() {
   const bgRef = useRef<HTMLDivElement>(null);
@@ -71,9 +72,15 @@ export default function Hero() {
             {t("heroSecondary")}
           </a>
         </div>
+        <p className="mt-6 text-sm text-bark-light/70">
+          {t("chatHint")}{" "}
+          <a href={chatLink(t("chatPrefill"))} target="_blank" rel="noopener noreferrer" className="font-medium text-terracotta-dark underline-offset-4 hover:underline">
+            {t("orderWhatsapp")} via WhatsApp →
+          </a>
+        </p>
       </div>
 
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-bark-light/40">
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-2 text-bark-light/40">
         <span className="text-xs tracking-widest uppercase">{t("scrollText")}</span>
         <div className="w-px h-8 bg-gradient-to-b from-bark/20 to-transparent" />
       </div>

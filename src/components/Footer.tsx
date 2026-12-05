@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useLang } from "@/lib/LanguageContext";
+import { chatLink } from "@/lib/chat";
 
 export default function Footer() {
   const { t } = useLang();
@@ -19,8 +20,9 @@ export default function Footer() {
           <p className="text-lg text-cream/50 mb-8 max-w-md mx-auto">
             {t("footerDesc")}
           </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <a
-            href="https://wa.me/6281234567890?text=Hi%20Jejak!%20I%27d%20like%20to%20order%20a%20route%20keepsake."
+            href={chatLink(t("chatPrefill"))}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2.5 rounded-full bg-terracotta px-8 py-4 text-base font-medium text-warm-white transition-all hover:bg-terracotta-light hover:shadow-xl hover:shadow-terracotta/20 active:scale-[0.97]"
@@ -30,6 +32,13 @@ export default function Footer() {
             </svg>
             {t("footerCta")}
           </a>
+          <a
+            href="/pesan"
+            className="inline-flex items-center gap-2 rounded-full border border-cream/20 px-8 py-4 text-base font-medium text-cream transition-all hover:border-cream/40 hover:bg-cream/5"
+          >
+            {t("buildOrder")} →
+          </a>
+          </div>
         </div>
 
         <div className="border-t border-cream/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">

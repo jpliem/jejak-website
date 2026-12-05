@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useLang } from "@/lib/LanguageContext";
+import { chatLink } from "@/lib/chat";
 
 export default function HowItWorks() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -99,12 +100,17 @@ export default function HowItWorks() {
                     {t(step.descKey)}
                   </p>
                   {i === 0 && (
+                    <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
                     <a
                       href="/pesan"
-                      className="mt-5 inline-flex items-center gap-2 rounded-full bg-terracotta px-6 py-3 text-sm font-medium text-warm-white transition-all hover:bg-terracotta-dark hover:shadow-lg hover:shadow-terracotta/20 active:scale-[0.97]"
+                      className="inline-flex items-center gap-2 rounded-full bg-terracotta px-6 py-3 text-sm font-medium text-warm-white transition-all hover:bg-terracotta-dark hover:shadow-lg hover:shadow-terracotta/20 active:scale-[0.97]"
                     >
                       {t("step1Cta")} →
                     </a>
+                    <a href={chatLink(t("chatPrefill"))} target="_blank" rel="noopener noreferrer" className="text-sm text-bark-light/70 transition-colors hover:text-terracotta">
+                      {t("chatHint")} <span className="font-medium text-terracotta-dark">{t("orderWhatsapp")} →</span>
+                    </a>
+                    </div>
                   )}
                 </div>
               </div>

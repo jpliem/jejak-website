@@ -6,13 +6,16 @@ export const translations = {
     products: "Produk",
     howItWorks: "Cara Order",
     orderWhatsapp: "Pesan Sekarang",
+    buildOrder: "Rakit Pesanan",
+    chatHint: "Pesan banyak atau mau tanya dulu?",
+    chatPrefill: "Halo Jejak! Saya mau tanya-tanya dulu soal pesanan.\nJumlah (kalau pesan banyak):\nKota kirim:\nPertanyaan:",
 
     // Hero
     heroLabel: "Souvenir Rute 3D Cetak",
     heroTitle1: "Abadikan jejakmu.",
     heroTitle2: "Jadi kenangan nyata.",
     heroDesc: "Ubah rute lari, gowes, atau mendaki kamu jadi plakat, peta terrain, puzzle, dan gantungan kunci 3D yang cantik. Souvenir unik buat pelari, pesepeda, dan pendaki.",
-    heroCta: "Mulai Pesan",
+    heroCta: "Rakit Pesanan",
     heroSecondary: "Lihat Hasil Kami",
     scrollText: "Scroll",
 
@@ -69,7 +72,7 @@ export const translations = {
     // Footer
     footerTitle: "Siap bikin punya kamu?",
     footerDesc: "Chat kami di WhatsApp, kirim rute kamu, dan kami mulai buat.",
-    footerCta: "Chat di WhatsApp",
+    footerCta: "Pesan Sekarang",
     footerMade: "Dibuat dengan teliti di Indonesia",
   },
   en: {
@@ -77,13 +80,16 @@ export const translations = {
     products: "Products",
     howItWorks: "How It Works",
     orderWhatsapp: "Order Now",
+    buildOrder: "Build Your Order",
+    chatHint: "Ordering in bulk or have a question?",
+    chatPrefill: "Hi Jejak! I'd like to ask about an order.\nQuantity (if ordering in bulk):\nShipping city:\nQuestion:",
 
     // Hero
     heroLabel: "3D-Printed Route Souvenirs",
     heroTitle1: "Preserve your trace.",
     heroTitle2: "Made tangible.",
     heroDesc: "Turn your run, ride, or hike into beautiful 3D-printed plaques, terrain maps, puzzles, and keychains. Perfect souvenirs for runners, cyclists, and hikers.",
-    heroCta: "Start Your Order",
+    heroCta: "Build Your Order",
     heroSecondary: "See Our Work",
     scrollText: "Scroll",
 
@@ -140,7 +146,7 @@ export const translations = {
     // Footer
     footerTitle: "Ready to preserve your trace?",
     footerDesc: "Message us on WhatsApp with your route and we will get started.",
-    footerCta: "Chat on WhatsApp",
+    footerCta: "Order Now",
     footerMade: "Made with care in Indonesia",
   },
 } as const;
