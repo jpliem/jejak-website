@@ -33,7 +33,7 @@ export default function Products() {
       descKey: "plaqueDesc" as const,
       details: [t("plaqueDetail1"), t("plaqueDetail2"), t("plaqueDetail3")],
       priceKey: "plaquePrice" as const,
-      image: "/products/plaque.jpeg",
+      image: "/pesan/F07_plakat-merah-rute-hitam.jpg",
       accent: "bg-pine",
       rotate: false,
     },
@@ -45,6 +45,16 @@ export default function Products() {
       priceKey: "terrainPrice" as const,
       image: "/products/terrain-iso.jpeg",
       accent: "bg-sage",
+      rotate: false,
+    },
+    {
+      nameKey: "puzzleName" as const,
+      taglineKey: "puzzleTagline" as const,
+      descKey: "puzzleDesc" as const,
+      details: [t("puzzleDetail1"), t("puzzleDetail2"), t("puzzleDetail3")],
+      priceKey: "puzzlePrice" as const,
+      image: "/pesan/P01_puzzle-hexagon-hitam-oranye.jpg",
+      accent: "bg-pine",
       rotate: false,
     },
     {
@@ -75,18 +85,18 @@ export default function Products() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
           {products.map((product, i) => (
             <div
               key={product.nameKey}
-              className={`reveal reveal-delay-${i + 1} group relative rounded-2xl bg-warm-white border border-sand/60 overflow-hidden transition-all duration-500 hover:shadow-xl hover:shadow-bark/[0.04] hover:-translate-y-1`}
+              className={`reveal reveal-delay-${(i % 2) + 1} group relative rounded-2xl bg-warm-white border border-sand/60 overflow-hidden transition-all duration-500 hover:shadow-xl hover:shadow-bark/[0.04] hover:-translate-y-1`}
             >
               <div className="relative aspect-[4/3] overflow-hidden bg-sand-light">
                 <Image
                   src={product.image}
                   alt={t(product.nameKey)}
                   fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   className={`object-cover transition-transform duration-700 group-hover:scale-105 ${product.rotate ? "rotate-90 scale-125" : ""}`}
                 />
               </div>
