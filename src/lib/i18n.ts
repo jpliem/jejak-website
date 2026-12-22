@@ -5,14 +5,17 @@ export const translations = {
     // Navbar
     products: "Produk",
     howItWorks: "Cara Pesan",
-    orderWhatsapp: "Pesan via WhatsApp",
+    orderWhatsapp: "Pesan Sekarang",
+    buildOrder: "Rakit Pesanan",
+    chatHint: "Pesan banyak atau mau tanya dulu?",
+    chatPrefill: "Halo Jejak! Saya mau tanya-tanya dulu soal pesanan.\nJumlah (kalau pesan banyak):\nKota kirim:\nPertanyaan:",
 
     // Hero
     heroLabel: "Cinderamata Rute 3D",
     heroTitle1: "Abadikan jejakmu.",
     heroTitle2: "Wujudkan dalam 3D.",
-    heroDesc: "Rute lari, gowes, atau hiking kamu bisa jadi plakat, peta terrain, dan gantungan kunci 3D yang keren. Buat pelari, pesepeda, dan pendaki.",
-    heroCta: "Mulai Pesan",
+    heroDesc: "Rute lari, gowes, atau hiking kamu bisa jadi plakat, peta terrain, puzzle, dan gantungan kunci 3D yang keren. Buat pelari, pesepeda, dan pendaki.",
+    heroCta: "Rakit Pesanan",
     heroSecondary: "Lihat Hasilnya",
     scrollText: "Scroll",
 
@@ -25,7 +28,7 @@ export const translations = {
 
     // Products
     productsLabel: "Yang Kami Bikin",
-    productsTitle: "Tiga cara kenang rute kamu",
+    productsTitle: "Empat cara kenang rute kamu",
     plaqueName: "Plakat",
     plaqueTagline: "Siap pajang di dinding!",
     plaqueDesc: "Relief 3D rute kamu, dipasang di alas. Cocok dipajang di rumah, kantor, atau tempat favorit kamu.",
@@ -38,6 +41,12 @@ export const translations = {
     terrainDetail1: "Elevasi sesuai rute asli",
     terrainDetail2: "Tekstur 3D yang bisa dirasakan",
     terrainDetail3: "Cocok dipajang di meja atau rak",
+    puzzleName: "Puzzle",
+    puzzleTagline: "Susun lagi rute kamu.",
+    puzzleDesc: "Rute kamu dicetak 3D lalu dipotong jadi kepingan puzzle. Seru disusun bareng, cantik waktu dipajang.",
+    puzzleDetail1: "Ukuran S, M, dan L",
+    puzzleDetail2: "Pilih bentuk dan warna sendiri",
+    puzzleDetail3: "Cocok buat kado",
     keychainName: "Gantungan Kunci",
     keychainTagline: "Bawa rute ke mana-mana.",
     keychainDesc: "Tag kartu bergambar peta rute kamu yang bisa dibawa ke mana aja. Rute kamu jadi benda nyata yang bisa dipegang setiap hari.",
@@ -48,22 +57,26 @@ export const translations = {
     // Pricing (shown in Products)
     priceFrom: "Mulai dari",
     plaquePrice: "Rp 135.000",
-    terrainPrice: "Rp 200.000",
+    terrainPrice: "Rp 230.000",
+    puzzlePrice: "Rp 300.000",
     keychainPrice: "Rp 85.000",
     priceNote: "Harga akhir tergantung rute dan ukuran. Chat kami dulu buat penawaran pastinya.",
 
     // Colors
     colorsLabel: "Pilihan Warna",
-    colorsTitle: "8 warna, puluhan kombinasi.",
-    colorsDesc: "Buat plakat dan terrain, kamu pilih sendiri warna base dan warna garis rutenya. Gantungan kunci tersedia oranye Strava, hitam, atau putih.",
+    colorsTitle: "11 warna, puluhan kombinasi.",
+    colorsDesc: "Buat semua produk, kamu pilih sendiri warna base dan warna garis rutenya.",
     colorBlack: "Hitam",
     colorBone: "Putih Bone",
-    colorSunflower: "Kuning Sunflower",
-    colorCyan: "Cyan",
+    colorSunflower: "Kuning",
+    colorCyan: "Biru Muda",
     colorDarkred: "Merah Marun",
     colorAsh: "Abu-abu",
     colorBrown: "Cokelat",
     colorPink: "Pink Lembut",
+    colorOrange: "Oranye",
+    colorNavy: "Biru Tua",
+    colorOlive: "Hijau Zaitun",
 
     // Gallery
     galleryLabel: "Hasil Nyata",
@@ -77,14 +90,15 @@ export const translations = {
     // How It Works
     howLabel: "Gampang Banget",
     howTitle: "Dari HP ke Meja Kamu",
-    step1Title: "Chat Kami",
-    step1Desc: "Hubungi kami lewat WhatsApp. Ceritain rute yang mau kamu abadikan: maraton, trail favorit, atau rute gowes yang nggak kamu lupakan.",
+    step1Title: "Rakit Pesanan",
+    step1Desc: "Pilih produk, bentuk, ukuran, warna, dan tulisannya. Harganya langsung kelihatan, lalu pesanan kamu terkirim ke WhatsApp kami.",
+    step1Cta: "Mulai rakit",
     step2Title: "Kirim Rute",
     step2Desc: "Kirim file GPX, atau cukup share profil Strava kamu dan kasih tau rute mana yang mau dibuat. Serahkan sama kami.",
     step3Title: "Kami Desain",
-    step3Desc: "Tim kami bikin model 3D rute kamu, menangkap semua tanjakan dan belokan. Kami kirim preview buat kamu cek dulu.",
+    step3Desc: "Tim kami bikin model 3D rute kamu, menangkap semua tanjakan dan belokan. Kami kirim preview dan total harga plus ongkir buat kamu cek dulu.",
     step4Title: "Kami Cetak",
-    step4Desc: "Setelah kamu oke, kami cetak 3D dengan teliti pakai bahan berkualitas. Setiap rute beda, jadi setiap hasil juga unik.",
+    step4Desc: "Setelah kamu oke dan transfer, kami cetak 3D dengan teliti pakai bahan berkualitas. Setiap rute beda, jadi setiap hasil juga unik.",
     step5Title: "Kami Kirim",
     step5Desc: "Hasil jadi dikemas rapi dan dikirim langsung ke rumah kamu. Tinggal pasang atau taruh di meja.",
 
@@ -100,22 +114,25 @@ export const translations = {
 
     // Footer
     footerTitle: "Mau bikin punya kamu juga?",
-    footerDesc: "Chat kami di WhatsApp, kirim rute kamu, dan langsung jadi.",
-    footerCta: "Chat di WhatsApp",
+    footerDesc: "Rakit pesananmu dan langsung lihat harganya. Pesan banyak atau mau tanya dulu? Chat kami di WhatsApp.",
+    footerCta: "Pesan Sekarang",
     footerMade: "Dibuat dengan teliti di Indonesia",
   },
   en: {
     // Navbar
     products: "Products",
     howItWorks: "How It Works",
-    orderWhatsapp: "Order via WhatsApp",
+    orderWhatsapp: "Order Now",
+    buildOrder: "Build Your Order",
+    chatHint: "Ordering in bulk or have a question?",
+    chatPrefill: "Hi Jejak! I'd like to ask about an order.\nQuantity (if ordering in bulk):\nShipping city:\nQuestion:",
 
     // Hero
     heroLabel: "3D-Printed Route Souvenirs",
     heroTitle1: "Preserve your trace.",
     heroTitle2: "Made tangible.",
-    heroDesc: "Turn your run, ride, or hike into beautiful 3D-printed plaques, terrain maps, and keychains. Perfect souvenirs for runners, cyclists, and hikers.",
-    heroCta: "Start Your Order",
+    heroDesc: "Turn your run, ride, or hike into beautiful 3D-printed plaques, terrain maps, puzzles, and keychains. Perfect souvenirs for runners, cyclists, and hikers.",
+    heroCta: "Build Your Order",
     heroSecondary: "See Our Work",
     scrollText: "Scroll",
 
@@ -128,7 +145,7 @@ export const translations = {
 
     // Products
     productsLabel: "What We Make",
-    productsTitle: "Three ways to remember your route",
+    productsTitle: "Four ways to remember your route",
     plaqueName: "Plaque",
     plaqueTagline: "Wall-worthy!",
     plaqueDesc: "A detailed 3D relief of your route, mounted on a backing plate. Perfect for your wall at home, the office, or anywhere you like.",
@@ -141,6 +158,12 @@ export const translations = {
     terrainDetail1: "True-to-scale elevation",
     terrainDetail2: "Tactile 3D surface",
     terrainDetail3: "Perfect on a desk or shelf",
+    puzzleName: "Puzzle",
+    puzzleTagline: "Piece your route back together.",
+    puzzleDesc: "Your route, 3D-printed and cut into puzzle pieces. Fun to put together, good-looking on display.",
+    puzzleDetail1: "S, M and L sizes",
+    puzzleDetail2: "Pick your own shape and colours",
+    puzzleDetail3: "Great as a gift",
     keychainName: "Keychain",
     keychainTagline: "Carry your route everywhere.",
     keychainDesc: "A card-style tag with your route map that you can take anywhere. Your route, distilled into something you can hold every day.",
@@ -151,22 +174,26 @@ export const translations = {
     // Pricing (shown in Products)
     priceFrom: "From",
     plaquePrice: "Rp 135,000",
-    terrainPrice: "Rp 200,000",
+    terrainPrice: "Rp 230,000",
+    puzzlePrice: "Rp 300,000",
     keychainPrice: "Rp 85,000",
     priceNote: "Final price depends on your route and size. Message us for an exact quote.",
 
     // Colors
     colorsLabel: "Color Options",
-    colorsTitle: "8 colors, dozens of combinations.",
-    colorsDesc: "For plaques and terrain, you pick the base color and the route-line color yourself. Keychains come in Strava orange, black, or white.",
+    colorsTitle: "11 colors, dozens of combinations.",
+    colorsDesc: "For every product, you pick the base color and the route-line color yourself.",
     colorBlack: "Black",
     colorBone: "Bone White",
-    colorSunflower: "Sunflower",
-    colorCyan: "Cyan",
+    colorSunflower: "Yellow",
+    colorCyan: "Light Blue",
     colorDarkred: "Dark Red",
     colorAsh: "Ash Gray",
     colorBrown: "Light Brown",
     colorPink: "Soft Pink",
+    colorOrange: "Orange",
+    colorNavy: "Dark Blue",
+    colorOlive: "Olive Green",
 
     // Gallery
     galleryLabel: "The Real Thing",
@@ -180,14 +207,15 @@ export const translations = {
     // How It Works
     howLabel: "Super Easy",
     howTitle: "From Your Phone to Your Desk",
-    step1Title: "Chat Us",
-    step1Desc: "Message us on WhatsApp. Tell us about the route you want to keep forever. A marathon, your favorite trail, or that ride you will never forget.",
+    step1Title: "Build Your Order",
+    step1Desc: "Pick the product, shape, size, colours and text. You see the price right away, then your order goes to our WhatsApp.",
+    step1Cta: "Start building",
     step2Title: "Share Your Route",
     step2Desc: "Send a GPX file, or just share your Strava profile and tell us which route. We handle the rest.",
     step3Title: "We Design",
-    step3Desc: "Our team creates a detailed 3D model of your route, capturing every climb and turn. We send you a preview for approval.",
+    step3Desc: "Our team creates a detailed 3D model of your route, capturing every climb and turn. We send you a preview and the total with shipping for approval.",
     step4Title: "We Print",
-    step4Desc: "After you approve, we carefully 3D-print your piece with high-quality materials. Every route is unique, so every piece is one-of-a-kind.",
+    step4Desc: "After you approve and pay, we carefully 3D-print your piece with high-quality materials. Every route is unique, so every piece is one-of-a-kind.",
     step5Title: "We Deliver",
     step5Desc: "Your finished piece is packed with care and shipped to your door. Ready to hang, display, or carry with you.",
 
@@ -203,8 +231,8 @@ export const translations = {
 
     // Footer
     footerTitle: "Ready to make yours?",
-    footerDesc: "Message us on WhatsApp with your route and we will get started.",
-    footerCta: "Chat on WhatsApp",
+    footerDesc: "Build your order and see the price right away. Ordering in bulk or have a question? Message us on WhatsApp.",
+    footerCta: "Order Now",
     footerMade: "Made with care in Indonesia",
   },
 } as const;
