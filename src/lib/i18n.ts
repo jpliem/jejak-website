@@ -57,7 +57,7 @@ export const translations = {
     // Pricing (shown in Products)
     priceFrom: "Mulai dari",
     plaquePrice: "Rp 135.000",
-    terrainPrice: "Rp 200.000",
+    terrainPrice: "Rp 230.000",
     puzzlePrice: "Rp 300.000",
     keychainPrice: "Rp 85.000",
     priceNote: "Harga akhir tergantung rute dan ukuran. Chat kami dulu buat penawaran pastinya.",
@@ -171,7 +171,7 @@ export const translations = {
     // Pricing (shown in Products)
     priceFrom: "From",
     plaquePrice: "Rp 135,000",
-    terrainPrice: "Rp 200,000",
+    terrainPrice: "Rp 230,000",
     puzzlePrice: "Rp 300,000",
     keychainPrice: "Rp 85,000",
     priceNote: "Final price depends on your route and size. Message us for an exact quote.",
