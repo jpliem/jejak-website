@@ -10,7 +10,7 @@ const jakarta = Plus_Jakarta_Sans({
   weight: ["400", "500", "600", "700", "800"],
 });
 
-const siteUrl = "https://jejak-website.vercel.app";
+const siteUrl = "https://www.jejak-route.online";
 
 export const metadata: Metadata = {
   title: {
@@ -78,7 +78,7 @@ export default function RootLayout({
     description:
       "Souvenir unik 3D cetak dari rute lari, gowes, dan mendaki. Plakat, terrain map, dan gantungan kunci dari data GPS asli.",
     url: siteUrl,
-    logo: `${siteUrl}/logo.jpg`,
+    logo: `${siteUrl}/logo.png`,
     image: `${siteUrl}/products/plaque.jpeg`,
     priceRange: "$$",
     acceptsPayments: true,
@@ -95,7 +95,6 @@ export default function RootLayout({
   return (
     <html lang="id" className={jakarta.variable}>
       <head>
-        <link rel="icon" href="/favicon.ico" sizes="any" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

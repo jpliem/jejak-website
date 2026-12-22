@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jejak-website.vercel.app/sitemap.xml
+Sitemap: https://www.jejak-route.online/sitemap.xml

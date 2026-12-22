@@ -67,7 +67,7 @@ export default function HowItWorks() {
     <section id="how-it-works" className="py-24 sm:py-32 px-6" ref={sectionRef}>
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-16 sm:mb-20 reveal">
-          <p className="text-sm font-medium tracking-[0.2em] uppercase text-sage mb-4">
+          <p className="text-sm font-medium tracking-[0.2em] uppercase text-pine mb-4">
             {t("howLabel")}
           </p>
           <h2 className="font-heading text-4xl sm:text-5xl text-bark">
@@ -76,7 +76,7 @@ export default function HowItWorks() {
         </div>
 
         <div className="relative">
-          <div className="absolute left-6 sm:left-8 top-0 bottom-0 w-px bg-gradient-to-b from-sand via-terracotta/20 to-sand hidden sm:block" aria-hidden="true" />
+          <div className="absolute left-6 sm:left-8 top-0 bottom-0 w-px bg-gradient-to-b from-sand via-pine/20 to-sand hidden sm:block" aria-hidden="true" />
 
           <div className="space-y-12 sm:space-y-16">
             {steps.map((step, i) => (
@@ -84,12 +84,12 @@ export default function HowItWorks() {
                 key={step.number}
                 className={`reveal reveal-delay-${Math.min(i + 1, 3)} relative flex gap-6 sm:gap-10 items-start`}
               >
-                <div className="relative z-10 flex-shrink-0 w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-cream border-2 border-sand flex items-center justify-center text-terracotta">
+                <div className="relative z-10 flex-shrink-0 w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-cream border-2 border-sand flex items-center justify-center text-pine">
                   <span className="font-serif text-lg sm:text-xl">{step.number}</span>
                 </div>
 
                 <div className="flex-1 pb-4">
-                  <div className="flex items-center gap-3 mb-2 text-terracotta">
+                  <div className="flex items-center gap-3 mb-2 text-pine">
                     {step.icon}
                   </div>
                   <h3 className="font-heading text-2xl sm:text-3xl text-bark mb-3">

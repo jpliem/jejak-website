@@ -44,8 +44,8 @@ export default function Showcase() {
             </div>
             <div className="relative aspect-square rounded-2xl overflow-hidden bg-sand border border-sand/60">
               <Image
-                src="/products/keychain-card.jpeg"
-                alt="Jejak keychain card"
+                src="/products/terrain-front.jpeg"
+                alt="Jejak 3D terrain map front view"
                 fill
                 sizes="(max-width: 768px) 50vw, 25vw"
                 className="object-cover"
@@ -53,7 +53,7 @@ export default function Showcase() {
             </div>
             <div className="relative aspect-square rounded-2xl overflow-hidden bg-sand border border-sand/60">
               <Image
-                src="/products/keychain-card-brown.jpeg"
+                src="/products/keychain-brown.jpeg"
                 alt="Jejak brown keychain card"
                 fill
                 sizes="(max-width: 768px) 50vw, 25vw"
@@ -64,7 +64,7 @@ export default function Showcase() {
 
           {/* Right: Content */}
           <div>
-            <p className="text-sm font-medium tracking-[0.2em] uppercase text-sage mb-4 reveal">
+            <p className="text-sm font-medium tracking-[0.2em] uppercase text-pine mb-4 reveal">
               {t("showcaseLabel")}
             </p>
             <h2 className="font-heading text-3xl sm:text-4xl text-bark mb-6 reveal reveal-delay-1">
