@@ -64,16 +64,19 @@ export const translations = {
 
     // Colors
     colorsLabel: "Pilihan Warna",
-    colorsTitle: "8 warna, puluhan kombinasi.",
-    colorsDesc: "Buat plakat dan terrain, kamu pilih sendiri warna base dan warna garis rutenya. Gantungan kunci tersedia oranye Strava, hitam, atau putih.",
+    colorsTitle: "11 warna, puluhan kombinasi.",
+    colorsDesc: "Buat semua produk, kamu pilih sendiri warna base dan warna garis rutenya.",
     colorBlack: "Hitam",
     colorBone: "Putih Bone",
-    colorSunflower: "Kuning Sunflower",
-    colorCyan: "Cyan",
+    colorSunflower: "Kuning",
+    colorCyan: "Biru Muda",
     colorDarkred: "Merah Marun",
     colorAsh: "Abu-abu",
     colorBrown: "Cokelat",
     colorPink: "Pink Lembut",
+    colorOrange: "Oranye",
+    colorNavy: "Biru Tua",
+    colorOlive: "Hijau Zaitun",
 
     // Gallery
     galleryLabel: "Hasil Nyata",
@@ -178,16 +181,19 @@ export const translations = {
 
     // Colors
     colorsLabel: "Color Options",
-    colorsTitle: "8 colors, dozens of combinations.",
-    colorsDesc: "For plaques and terrain, you pick the base color and the route-line color yourself. Keychains come in Strava orange, black, or white.",
+    colorsTitle: "11 colors, dozens of combinations.",
+    colorsDesc: "For every product, you pick the base color and the route-line color yourself.",
     colorBlack: "Black",
     colorBone: "Bone White",
-    colorSunflower: "Sunflower",
-    colorCyan: "Cyan",
+    colorSunflower: "Yellow",
+    colorCyan: "Light Blue",
     colorDarkred: "Dark Red",
     colorAsh: "Ash Gray",
     colorBrown: "Light Brown",
     colorPink: "Soft Pink",
+    colorOrange: "Orange",
+    colorNavy: "Dark Blue",
+    colorOlive: "Olive Green",
 
     // Gallery
     galleryLabel: "The Real Thing",

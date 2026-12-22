@@ -3,23 +3,24 @@
 import { useEffect, useRef } from "react";
 import { useLang } from "@/lib/LanguageContext";
 import type { TranslationKey } from "@/lib/i18n";
+import { COLORS, ids, type ColorId } from "@/app/pesan/order";
 
-interface Swatch {
-  hex: string;
-  nameKey: TranslationKey;
-}
+// Same colours as the /pesan picker; add or remove them in order.ts.
+const nameKeys: Record<ColorId, TranslationKey> = {
+  hitam: "colorBlack",
+  bone: "colorBone",
+  kuning: "colorSunflower",
+  birumuda: "colorCyan",
+  marun: "colorDarkred",
+  abu: "colorAsh",
+  cokelat: "colorBrown",
+  pink: "colorPink",
+  oranye: "colorOrange",
+  birutua: "colorNavy",
+  zaitun: "colorOlive",
+};
 
-// The 8-filament set offered for plaques & terrain (base plate + route line).
-const swatches: Swatch[] = [
-  { hex: "#1B1B1D", nameKey: "colorBlack" },
-  { hex: "#EDE7D8", nameKey: "colorBone" },
-  { hex: "#F5C21B", nameKey: "colorSunflower" },
-  { hex: "#17B6CE", nameKey: "colorCyan" },
-  { hex: "#7C2128", nameKey: "colorDarkred" },
-  { hex: "#8B9095", nameKey: "colorAsh" },
-  { hex: "#A9784E", nameKey: "colorBrown" },
-  { hex: "#F2B4C4", nameKey: "colorPink" },
-];
+const swatches = ids.colors.map((id) => ({ hex: COLORS[id].hex, nameKey: nameKeys[id] }));
 
 export default function Colors() {
   const sectionRef = useRef<HTMLDivElement>(null);
