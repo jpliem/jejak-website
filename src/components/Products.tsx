@@ -32,24 +32,30 @@ export default function Products() {
       taglineKey: "plaqueTagline" as const,
       descKey: "plaqueDesc" as const,
       details: [t("plaqueDetail1"), t("plaqueDetail2"), t("plaqueDetail3")],
+      priceKey: "plaquePrice" as const,
       image: "/products/plaque.jpeg",
-      accent: "bg-terracotta",
+      accent: "bg-pine",
+      rotate: false,
     },
     {
       nameKey: "terrainName" as const,
       taglineKey: "terrainTagline" as const,
       descKey: "terrainDesc" as const,
       details: [t("terrainDetail1"), t("terrainDetail2"), t("terrainDetail3")],
-      image: "/products/keychain-card.jpeg",
+      priceKey: "terrainPrice" as const,
+      image: "/products/terrain-iso.jpeg",
       accent: "bg-sage",
+      rotate: false,
     },
     {
       nameKey: "keychainName" as const,
       taglineKey: "keychainTagline" as const,
       descKey: "keychainDesc" as const,
       details: [t("keychainDetail1"), t("keychainDetail2"), t("keychainDetail3")],
-      image: "/products/keychain-card-brown.jpeg",
+      priceKey: "keychainPrice" as const,
+      image: "/products/keychain-black.jpeg",
       accent: "bg-clay",
+      rotate: false,
     },
   ];
 
@@ -61,7 +67,7 @@ export default function Products() {
     >
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16 sm:mb-20 reveal">
-          <p className="text-sm font-medium tracking-[0.2em] uppercase text-terracotta mb-4">
+          <p className="text-sm font-medium tracking-[0.2em] uppercase text-pine mb-4">
             {t("productsLabel")}
           </p>
           <h2 className="font-heading text-4xl sm:text-5xl text-bark">
@@ -81,7 +87,7 @@ export default function Products() {
                   alt={t(product.nameKey)}
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  className={`object-cover transition-transform duration-700 group-hover:scale-105 ${product.rotate ? "rotate-90 scale-125" : ""}`}
                 />
               </div>
 
@@ -89,11 +95,19 @@ export default function Products() {
                 <h3 className="font-heading text-3xl text-bark mb-1">
                   {t(product.nameKey)}
                 </h3>
-                <p className="text-sm font-medium text-terracotta mb-4">
+                <p className="text-sm font-medium text-pine mb-4">
                   {t(product.taglineKey)}
                 </p>
-                <p className="text-bark-light/70 leading-relaxed mb-6">
+                <p className="text-bark-light/70 leading-relaxed mb-5">
                   {t(product.descKey)}
+                </p>
+                <p className="flex items-baseline gap-2 mb-6">
+                  <span className="text-xs uppercase tracking-wider text-bark-light/50">
+                    {t("priceFrom")}
+                  </span>
+                  <span className="font-heading text-2xl text-pine">
+                    {t(product.priceKey)}
+                  </span>
                 </p>
                 <ul className="space-y-2">
                   {product.details.map((detail) => (
@@ -107,6 +121,10 @@ export default function Products() {
             </div>
           ))}
         </div>
+
+        <p className="reveal mt-12 text-center text-sm text-bark-light/60 max-w-md mx-auto">
+          {t("priceNote")}
+        </p>
       </div>
     </section>
   );

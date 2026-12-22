@@ -30,7 +30,7 @@ export default function Hero() {
         className="hero-parallax absolute inset-0 -z-10"
         aria-hidden="true"
       >
-        <div className="absolute top-1/4 -right-32 w-[600px] h-[600px] rounded-full bg-gradient-to-br from-terracotta/10 via-clay/8 to-transparent blur-3xl" />
+        <div className="absolute top-1/4 -right-32 w-[600px] h-[600px] rounded-full bg-gradient-to-br from-pine/10 via-clay/8 to-transparent blur-3xl" />
         <div className="absolute bottom-1/4 -left-48 w-[500px] h-[500px] rounded-full bg-gradient-to-tr from-sage/10 via-sand/8 to-transparent blur-3xl" />
         <svg
           className="absolute top-20 left-1/2 -translate-x-1/2 w-full max-w-4xl h-auto opacity-[0.04]"
@@ -38,28 +38,28 @@ export default function Hero() {
           fill="none"
         >
           <path d="M0 150 Q100 50 200 120 T400 80 T600 130 T800 60" stroke="currentColor" strokeWidth="3" className="text-bark" />
-          <path d="M0 160 Q150 80 300 140 T500 90 T700 150 T800 70" stroke="currentColor" strokeWidth="1.5" className="text-terracotta" />
+          <path d="M0 160 Q150 80 300 140 T500 90 T700 150 T800 70" stroke="currentColor" strokeWidth="1.5" className="text-pine" />
         </svg>
       </div>
 
       <div ref={textRef} className="relative z-10 text-center px-6 max-w-4xl mx-auto">
-        <p className="text-sm font-medium tracking-[0.2em] uppercase text-terracotta mb-6">
+        <p className="text-sm font-medium tracking-[0.2em] uppercase text-pine mb-6">
           {t("heroLabel")}
         </p>
         <h1 className="font-heading text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-bark leading-[0.95] mb-8">
           {t("heroTitle1")}
           <br />
-          <span className="text-terracotta">{t("heroTitle2")}</span>
+          <span className="text-pine">{t("heroTitle2")}</span>
         </h1>
         <p className="text-lg sm:text-xl text-bark-light/80 max-w-xl mx-auto mb-10 leading-relaxed">
           {t("heroDesc")}
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <a
-            href="https://wa.me/6281234567890?text=Hi%20Jejak!%20I%27d%20like%20to%20order%20a%20route%20keepsake."
+            href="https://wa.me/6285121062948?text=Hi%20Jejak!%20I%27d%20like%20to%20order%20a%20route%20keepsake."
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 rounded-full bg-terracotta px-8 py-4 text-base font-medium text-warm-white transition-all hover:bg-terracotta-dark hover:shadow-xl hover:shadow-terracotta/20 active:scale-[0.97]"
+            className="inline-flex items-center gap-2.5 rounded-full bg-pine px-8 py-4 text-base font-medium text-warm-white transition-all hover:bg-pine-dark hover:shadow-xl hover:shadow-pine/20 active:scale-[0.97]"
           >
             {t("heroCta")}
             <svg viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4" aria-hidden="true">
